@@ -153,6 +153,11 @@
     <input id="dl" type="text" placeholder="예: https://naver.me/Ix0Ziy62">
   </div>
 
+  <div class="field">
+    <label for="count">셀렉 장수 <span class="hint">(기본값 80)</span></label>
+    <input id="count" type="text" placeholder="예: 80" inputmode="numeric">
+  </div>
+
   <button class="generate-btn" onclick="generate()">생성하기</button>
 
   <div class="result" id="result">
@@ -182,6 +187,7 @@
   function generate(){
     var couple = document.getElementById('couple').value.trim();
     var dl = document.getElementById('dl').value.trim();
+    var count = document.getElementById('count').value.trim();
 
     if(!couple || !dl){
       alert('성함과 다운로드 링크를 모두 입력해 주세요.');
@@ -189,6 +195,9 @@
     }
 
     var guideUrl = GUIDE_BASE_URL + '?name=' + encodeURIComponent(couple);
+    if (count) {
+      guideUrl += '&count=' + encodeURIComponent(count);
+    }
 
     var emailText =
       couple + ' 신랑신부님, 안녕하세요 😊\n' +
