@@ -177,11 +177,27 @@
 
   /* Timeline mini (진행 순서) */
   .mini-flow{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+  .mini-row{
+    position:relative;
     display:grid;
     grid-template-columns:repeat(3, 1fr);
-    gap:26px 10px;
   }
+  .mini-row .connector{
+    position:absolute;
+    top:19px;
+    height:1px;
+    background:var(--line);
+    z-index:0;
+  }
+  .mini-row .connector.c1{ left:16.6667%; width:33.3333%; }
+  .mini-row .connector.c2{ left:50%; width:33.3333%; }
   .mini-step{
+    position:relative;
+    z-index:1;
     text-align:center;
     padding:0 4px;
   }
@@ -231,12 +247,20 @@
       <h2>전체 진행 순서</h2>
     </div>
     <div class="mini-flow">
-      <div class="mini-step"><div class="mini-num">1</div><p>사진 셀렉<br>(<span id="cnt1">80</span>장)</p></div>
-      <div class="mini-step"><div class="mini-num">2</div><p>후보정<br>작업</p></div>
-      <div class="mini-step"><div class="mini-num">3</div><p>최종본<br>메일 수신</p></div>
-      <div class="mini-step"><div class="mini-num">4</div><p>최종본 확인<br>및 재수정</p></div>
-      <div class="mini-step"><div class="mini-num">5</div><p>인쇄 요청<br>(택배주소 입력)</p></div>
-      <div class="mini-step"><div class="mini-num">6</div><p>집으로<br>배송 받기</p></div>
+      <div class="mini-row">
+        <div class="connector c1"></div>
+        <div class="connector c2"></div>
+        <div class="mini-step"><div class="mini-num">1</div><p>사진 셀렉<br>(<span id="cnt1">80</span>장)</p></div>
+        <div class="mini-step"><div class="mini-num">2</div><p>후보정<br>작업</p></div>
+        <div class="mini-step"><div class="mini-num">3</div><p>최종본<br>메일 수신</p></div>
+      </div>
+      <div class="mini-row">
+        <div class="connector c1"></div>
+        <div class="connector c2"></div>
+        <div class="mini-step"><div class="mini-num">4</div><p>최종본 확인<br>및 재수정</p></div>
+        <div class="mini-step"><div class="mini-num">5</div><p>인쇄 요청<br>(택배주소 입력)</p></div>
+        <div class="mini-step"><div class="mini-num">6</div><p>집으로<br>배송 받기</p></div>
+      </div>
     </div>
   </div>
 
