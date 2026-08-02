@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Memory | 메일 링크 생성기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --cream:#FAFAF9;
+    --card:#FFFFFF;
+    --line:#E2E2E0;
+    --ink:#1A1A1A;
+    --ink-soft:#5C5C5A;
+    --gold-deep:#000000;
+    --accent:#6E8B80;
+    --accent-deep:#4F6A60;
+    --accent-tint:#EEF3F1;
+    --accent-line:#D7E2DD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    padding:0 0 90px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 24px;}
+  .hero{
+    text-align:center;
+    padding:56px 24px 36px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.3em;
+    color:var(--gold-deep);
+    text-transform:uppercase;
+  }
+  .hero h1{margin-top:16px;font-weight:700;font-size:22px;}
+  .hero p{margin-top:10px;color:var(--ink-soft);font-size:14.5px;}
+
+  .field{margin-top:28px;}
+  .field label{
+    display:block;
+    font-size:13.5px;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .field .hint{font-weight:400;color:var(--ink-soft);font-size:12.5px;margin-left:4px;}
+  .field input{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    font-family:inherit;
+    font-size:14.5px;
+    color:var(--ink);
+    background:var(--card);
+  }
+  .field input:focus{outline:none;border-color:var(--accent);}
+
+  .generate-btn{
+    margin-top:32px;
+    width:100%;
+    padding:15px;
+    background:var(--gold-deep);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .generate-btn:active{opacity:0.85;}
+
+  .result{
+    margin-top:36px;
+    display:none;
+  }
+  .result.show{display:block;}
+  .result-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .result-card h3{
+    font-size:13.5px;
+    font-weight:700;
+    margin-bottom:10px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .result-card h3 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .result-box{
+    background:var(--accent-tint);
+    border:1px solid var(--accent-line);
+    border-radius:5px;
+    padding:12px 14px;
+    font-size:13px;
+    color:var(--accent-deep);
+    white-space:pre-wrap;
+    word-break:break-all;
+    line-height:1.7;
+    margin-bottom:10px;
+  }
+  .copy-btn{
+    width:100%;
+    padding:10px;
+    background:transparent;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    border-radius:5px;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .copy-btn.copied{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  .footer{text-align:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);}
+  .footer p{font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">Dear Memory</div>
+  <h1>메일 링크 생성기</h1>
+  <p>성함과 다운로드 링크만 입력하면, 메일에 바로 쓸 수 있는 텍스트를 만들어드려요.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="field">
+    <label for="couple">신랑신부 성함</label>
+    <input id="couple" type="text" placeholder="예: 장현호 · 김지해">
+  </div>
+
+  <div class="field">
+    <label for="dl">본식사진 다운로드 링크</label>
+    <input id="dl" type="text" placeholder="예: https://naver.me/Ix0Ziy62">
+  </div>
+
+  <button class="generate-btn" onclick="generate()">생성하기</button>
+
+  <div class="result" id="result">
+    <div class="result-card">
+      <h3><span class="dot"></span>안내 페이지 링크</h3>
+      <div class="result-box" id="guideUrlBox"></div>
+      <button class="copy-btn" onclick="copyText('guideUrlBox', this)">복사하기</button>
+    </div>
+
+    <div class="result-card">
+      <h3><span class="dot"></span>메일에 붙여넣을 도입부 텍스트</h3>
+      <div class="result-box" id="emailTextBox"></div>
+      <button class="copy-btn" onclick="copyText('emailTextBox', this)">복사하기</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>안내 페이지 주소는 GUIDE_BASE_URL 값을 실제 GitHub Pages 주소로 바꿔서 사용하세요.</p>
+</div>
+
+<script>
+  // ⚠️ 실제 배포 후, 아래 주소를 guide.html이 올라간 정확한 URL로 바꿔주세요.
+  var GUIDE_BASE_URL = "https://dear-memory.github.io/dear-memory-guide/guide.html";
+
+  function generate(){
+    var couple = document.getElementById('couple').value.trim();
+    var dl = document.getElementById('dl').value.trim();
+
+    if(!couple || !dl){
+      alert('성함과 다운로드 링크를 모두 입력해 주세요.');
+      return;
+    }
+
+    var guideUrl = GUIDE_BASE_URL + '?name=' + encodeURIComponent(couple);
+
+    var emailText =
+      couple + ' 신랑신부님, 안녕하세요 😊\n' +
+      '본식스냅 스튜디오 디어메모리입니다.\n\n' +
+      '📥 본식사진 다운로드 (유효기한 30일)\n' +
+      dl + '\n\n' +
+      '📋 자세한 진행 안내사항은 아래 링크를 참고해 주세요\n' +
+      guideUrl;
+
+    document.getElementById('guideUrlBox').textContent = guideUrl;
+    document.getElementById('emailTextBox').textContent = emailText;
+    document.getElementById('result').classList.add('show');
+  }
+
+  function copyText(boxId, btn){
+    var text = document.getElementById(boxId).textContent;
+    navigator.clipboard.writeText(text).then(function(){
+      var original = btn.textContent;
+      btn.textContent = '복사 완료 ✓';
+      btn.classList.add('copied');
+      setTimeout(function(){
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>

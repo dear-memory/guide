@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Memory | 본식스냅 안내사항</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --cream:#FAFAF9;
+    --card:#FFFFFF;
+    --line:#E2E2E0;
+    --ink:#1A1A1A;
+    --ink-soft:#5C5C5A;
+    --gold:#3A3A38;
+    --gold-deep:#000000;
+    --gold-pale:#EDEDEB;
+    --warn-bg:#FBF6F0;
+    --warn-line:#E9DDCC;
+    --warn-ink:#7A5A2E;
+    --accent:#6E8B80;
+    --accent-deep:#4F6A60;
+    --accent-tint:#EEF3F1;
+    --accent-line:#D7E2DD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    padding:0 0 90px;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px;}
+
+  /* Hero */
+  .hero{
+    text-align:center;
+    padding:64px 24px 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:0.3em;
+    color:var(--gold-deep);
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin-top:20px;
+    font-weight:700;
+    font-size:26px;
+    line-height:1.5;
+  }
+  .hero p{
+    margin-top:16px;
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.8;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .hero .divider{width:44px;height:1px;background:var(--gold);margin:28px auto 0;}
+
+  /* Section header */
+  .section{padding:52px 0 0;}
+  .section:first-of-type{padding-top:44px;}
+  .section-head{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .section-head .icon{width:22px;height:22px;color:var(--gold-deep);flex:none;}
+  .section-head h2{font-size:19px;font-weight:700;}
+
+  /* Card */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 24px;
+    margin-bottom:14px;
+  }
+  .card h3{font-size:15.5px;font-weight:700;margin-bottom:8px;}
+  .card .desc{display:flex;flex-direction:column;gap:12px;}
+  .card p{font-size:15px;line-height:1.75;color:var(--ink-soft);}
+  .card ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .card ul li{
+    font-size:15px;line-height:1.7;color:var(--ink-soft);
+    padding-left:16px;position:relative;
+  }
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:9px;
+    width:4px;height:4px;border-radius:50%;background:var(--gold);
+  }
+  .card strong{color:var(--ink);font-weight:700;}
+
+  /* Warn note */
+  .warn{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-radius:6px;
+    padding:16px 20px;
+    margin-top:14px;
+    display:flex;gap:10px;
+  }
+  .warn .w-icon{width:17px;height:17px;flex:none;margin-top:2px;color:var(--warn-ink);}
+  .warn p{font-size:13.5px;line-height:1.7;color:var(--warn-ink);}
+
+  /* Checklist grid (원판 앨범) */
+  .checklist{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 14px;
+  }
+  .checklist div{
+    font-size:14px;
+    color:var(--accent-deep);
+    padding:10px 12px;
+    background:var(--accent-tint);
+    border:1px solid var(--accent-line);
+    border-radius:6px;
+    text-align:center;
+    font-weight:500;
+  }
+
+  /* Download buttons */
+  .dl-list{display:flex;flex-direction:column;gap:12px;}
+  .dl-btn{
+    display:flex;align-items:center;gap:16px;
+    background:var(--card);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 18px;
+    text-decoration:none;
+  }
+  .dl-btn .avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--accent-tint);
+    border:1px solid var(--accent-line);
+    display:flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .dl-btn .avatar svg{width:19px;height:19px;color:var(--accent-deep);}
+  .dl-btn .label{
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    flex:1;
+  }
+  .dl-btn span.sub{
+    font-weight:400;
+    color:var(--ink-soft);
+    font-size:12px;
+    display:block;
+    margin-top:4px;
+    letter-spacing:0;
+  }
+  .dl-btn .arrow-circle{
+    width:28px;height:28px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    flex:none;
+    color:var(--ink-soft);
+  }
+  .dl-btn .arrow-circle svg{width:13px;height:13px;}
+
+  /* Timeline mini (진행 순서) */
+  .mini-flow{
+    display:flex;
+    overflow-x:auto;
+    gap:0;
+    padding-bottom:6px;
+  }
+  .mini-step{
+    flex:none;
+    width:118px;
+    text-align:center;
+    position:relative;
+    padding:0 6px;
+  }
+  .mini-step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:19px;right:-6px;
+    width:calc(100% - 26px);
+    height:1px;
+    background:var(--line);
+  }
+  .mini-num{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 10px;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;font-size:15px;color:var(--gold-deep);
+    background:var(--card);
+    position:relative;z-index:1;
+  }
+  .mini-step p{font-size:12.5px;line-height:1.5;color:var(--ink-soft);}
+
+  .footer{
+    text-align:center;margin-top:64px;padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .footer img{height:36px;margin:0 auto 12px;display:block;}
+  .footer p{font-size:13.5px;color:var(--ink-soft);}
+  .footer a{color:var(--gold-deep);font-weight:600;text-decoration:none;}
+
+  @media (max-width:480px){
+    .wrap{padding:0 16px;}
+    .hero{padding:52px 20px 36px;}
+    .hero h1{font-size:22px;}
+    .checklist{grid-template-columns:1fr 1fr;}
+    .checklist div{font-size:13px;padding:9px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">Dear Memory</div>
+  <h1 id="hero-name">신랑신부님, 안녕하세요 😊</h1>
+  <p>본식스냅 스튜디오 디어메모리입니다. 소중한 두 분의 결혼식을 촬영할 수 있어서 진심으로 영광이었고 감사했습니다. 그날의 추억을 완성하기까지, 아래 순서와 안내사항을 꼼꼼히 확인해 주세요.</p>
+  <div class="divider"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- 진행 순서 요약 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <h2>전체 진행 순서</h2>
+    </div>
+    <div class="mini-flow">
+      <div class="mini-step"><div class="mini-num">1</div><p>사진 셀렉<br>(80장)</p></div>
+      <div class="mini-step"><div class="mini-num">2</div><p>후보정<br>작업</p></div>
+      <div class="mini-step"><div class="mini-num">3</div><p>최종본<br>메일 수신</p></div>
+      <div class="mini-step"><div class="mini-num">4</div><p>인쇄<br>요청 회신</p></div>
+      <div class="mini-step"><div class="mini-num">5</div><p>택배<br>수령</p></div>
+    </div>
+  </div>
+
+  <!-- 셀렉 업로드 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.6 4.4 0 0 1 0-9 5 4.5 0 0 1 9.8-1.5A4 4 0 0 1 20 15.5"/><path d="M12 12v9"/><path d="M9 15l3-3 3 3"/></svg>
+      <h2>사진 셀렉 파일 업로드</h2>
+    </div>
+    <div class="card">
+      <div class="dl-list">
+        <a class="dl-btn" href="http://dearmemory.synology.me/sharing/kDpOP0HgX" target="_blank">
+          <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.6 4.4 0 0 1 0-9 5 4.5 0 0 1 9.8-1.5A4 4 0 0 1 20 15.5"/><path d="M12 12v9"/><path d="M9 15l3-3 3 3"/></svg></span>
+          <span class="label">사진 셀렉 파일 업로드<span class="sub">로딩이 조금 느릴 수 있어요</span></span>
+          <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+        </a>
+      </div>
+      <div class="warn">
+        <svg class="w-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p>메일 상단에 안내드린 본식사진 다운로드 링크의 폴더명에 사진 컷 수가 표시되어 있어요. 다운로드 중간에 끊길 경우 정확한 사진이 전달되지 않을 수 있으니, 압축을 푸신 후 폴더명에 적힌 파일 개수와 실제 파일 개수를 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사진 셀렉 방법 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+      <h2>사진 셀렉, 방법과 안내</h2>
+    </div>
+    <div class="card">
+      <div class="desc">
+        <p>후보정을 원하시는 사진 <strong>80장</strong>을 고르셔서, 위 업로드 링크에 압축파일로 올려주세요. (원판사진 포함하여 셀렉)</p>
+        <p>사진의 고유 파일명은 절대 변경하지 말아 주세요.</p>
+        <p>색감과 기울기는 화이트톤 기준으로 보정해 드리고 있어, 원본과 조금 다르게 느껴질 수 있어요.</p>
+        <p>앨범에 들어갈 사진은 전적으로 신랑신부님께서 직접 고르실 수 있어요. 대기실·원판사진은 꼭 넣지 않으셔도 괜찮습니다 — 원하시는 사진으로 채워주세요. (80장 안에 부모님 앨범 사진도 포함이에요)</p>
+      </div>
+      <div class="warn">
+        <svg class="w-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p>셀렉 파일 업로드 시, 링크 클릭 후 신부님 성함을 입력하고 압축 파일명은 <strong style="color:var(--warn-ink)">"본식날짜_신부님성함"</strong>으로 올려주세요. (예: 20260504_김지해) 후보정 요청사항은 메모장·워드·한글 파일로 함께 압축해서 보내주시면 됩니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 후보정 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <h2>후보정 안내</h2>
+    </div>
+    <div class="card">
+      <div class="desc">
+        <p>세부 색감과 후보정(몸매, 피부 등) 작업을 거쳐 최종본을 보내드려요. 메일로 받아보신 후 확인하시고 인쇄를 요청하시면, 1주일 후 택배로 앨범을 받아보실 수 있어요.</p>
+      </div>
+      <h3 style="margin-top:16px;">보정 범위</h3>
+      <ul>
+        <li>얼굴은 윤곽 정도로 기본 보정이 들어가요. 과도한 포토샵은 오히려 어색해 보일 수 있고, 본인 얼굴 보정은 만족도가 낮아질 수 있어 가벼운 선에서 진행해요.</li>
+        <li>원하시면 최종파일에서 직접 얼굴을 보정해서 보내주셔도 좋아요. (단, 원본파일 자체 수정은 어려워요)</li>
+        <li>배경·인물 지우기 및 합성은 진행하지 않아요. 꼭 필요한 사진이 있다면 채널톡으로 상담 부탁드려요.</li>
+        <li>가벼운 몸매 보정과 얼굴 윤곽 교정 외에, 과한 합성·표정·이목구비 수정은 불가능해요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 원판 앨범 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h2>원판 앨범 (부모님 앨범)</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom:14px;">원판 사진은 결혼식이 끝난 후 촬영하는 단체 사진을 의미해요. 필수는 아니며, 앨범에 들어갈 사진은 신랑신부님께서 직접 고르실 수 있어요.</p>
+      <div class="checklist">
+        <div>주례 + 신랑신부</div>
+        <div>신랑신부</div>
+        <div>신랑신부 + 양가부모님</div>
+        <div>신랑신부 + 전체가족</div>
+        <div>신랑신부 + 신랑 직계가족</div>
+        <div>신랑신부 + 신부 직계가족</div>
+        <div>신랑신부 + 직장동료·지인</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 저장 및 기한 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+      <h2>파일 저장 &amp; 셀렉 기한</h2>
+    </div>
+    <div class="card">
+      <ul>
+        <li>원본 및 최종본 '파일' 사진은 전달 후 <strong>한 달 뒤 모두 삭제</strong>돼요. 받으신 후 꼭 백업 부탁드려요 — 삭제된 사진은 복구가 불가능해요.</li>
+        <li>앨범 사진 셀렉 기간은 원본 받으신 날짜 기준 <strong>1년</strong>이에요.</li>
+        <li>최종 수정본을 받아보신 후 재수정은 <strong>1회까지만</strong> 가능해요. (1회 초과 시 장당 추가비용 발생)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 작업기간 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      <h2>앨범 작업기간</h2>
+    </div>
+    <div class="card">
+      <div class="desc">
+        <p>셀렉 후 <strong>4~6개월</strong> 정도 작업기간이 소요돼요. (성수기에는 조금 더 소요될 수 있어요)</p>
+        <p>'최종본'은 앨범 인쇄 전 메일로 먼저 보내드려요. 최종파일 확인 후 '인쇄요청' 주시면, <strong>10일 이내</strong>로 택배를 받아보실 수 있어요.</p>
+      </div>
+      <div class="warn">
+        <svg class="w-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p>셀렉 후 간혹 동명이인 또는 누락되는 경우가 있어요. 4~5개월이 지나도 연락을 못 받으셨다면, 문자나 카톡으로 리마인드 남겨주시면 바로 확인해 드릴게요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 문의 -->
+  <div class="section">
+    <div class="section-head">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <h2>기타 문의 상담</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom:10px;">궁금한 부분이 있으시다면 아래 채널로 문의 주시면 정성껏 안내드릴게요. 휴일이나 촬영 중인 경우 답변이 조금 늦어질 수 있는 점 양해 부탁드려요.</p>
+      <a class="dl-btn" href="https://pf.kakao.com/_ZsCyT" target="_blank" style="margin-top:6px;">
+        <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="label">카카오톡 오픈채팅 문의</span>
+        <span class="arrow-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:14px;color:var(--gold-deep);letter-spacing:0.2em;">Dear Memory</div>
+    <p style="margin-top:8px;">소중한 순간을 오래도록 간직할 수 있도록, 끝까지 정성을 다하겠습니다.</p>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get('name');
+    if (name) {
+      document.getElementById('hero-name').textContent = name + ' 신랑신부님, 안녕하세요 😊';
+    }
+  })();
+</script>
+</body>
+</html>
