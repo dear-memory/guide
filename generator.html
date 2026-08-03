@@ -194,7 +194,7 @@
       return;
     }
 
-    var guideUrl = GUIDE_BASE_URL + '?name=' + encodeURIComponent(couple);
+    var guideUrl = GUIDE_BASE_URL + '?name=' + encodeURIComponent(couple) + '&dl=' + encodeURIComponent(dl);
     if (count) {
       guideUrl += '&count=' + encodeURIComponent(count);
     }
