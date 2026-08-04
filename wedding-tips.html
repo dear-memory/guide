@@ -63,6 +63,12 @@
   .section-head h2{font-size:19.5px;font-weight:700;}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
+  .subgroup{margin-bottom:20px;}
+  .subgroup:last-child{margin-bottom:0;}
+  .subgroup-title{
+    font-size:13px;font-weight:700;color:var(--accent-deep);
+    letter-spacing:0.02em;margin-bottom:10px;
+  }
   .card p.lead{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px;}
   .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
   .card ul li{
@@ -183,37 +189,54 @@
   <div class="section" id="s2">
     <div class="section-head"><div class="section-num">2</div><h2>대기실</h2></div>
     <div class="card">
-      <ul>
-        <li>대기실 도착하면, 짐 정리, 직원 미팅, 드레스 정리 등
-          <span class="sub">10~15분 정도 소요! 일찍 도착해서 보조대기실에서 미리 정리하면 시간 세이브</span>
-        </li>
-        <li>꼭 찍고픈 사진이 있다면 레퍼런스를 업체에게 미리 전달!</li>
-        <li>거울 보면서 표정, 자세 미리 연습 (웃는 모습 3가지 정도)</li>
-        <li>신랑신부 연출 사진 찍고, 신랑은 하객맞이 장소로 이동</li>
-        <li>신부와 양가 어머님 촬영 후, 친구 지인분들 촬영 시작
-          <span class="sub">대기실 가족사진을 원한다면 미리 업체에게 전달 / 보통 어머님들만 찍고 아버님은 원판 때 촬영</span>
-        </li>
-        <li>신부는 하객보다 뒤에 위치! (얼굴 작게)
-          <span class="sub">지인과 팔짱을 껴서 자연스럽게 얼굴을 살짝 뒤로</span>
-        </li>
-        <li>휴대폰 또는 손거울 챙겨서, 사진 찍을 땐 허리 뒤로 숨기기
-          <span class="sub">중간중간 중요한 연락이나 메이크업 체크</span>
-        </li>
-        <li>초콜릿, 이클립스 캔디 지칠 때 하나씩 먹기 (당 충전)
-          <span class="sub">치아에 안 붙게 녹여 먹기</span>
-        </li>
-        <li>가방순이 있다면, 축의금 또는 중요한 짐 맡기기</li>
-        <li>불편하거나 힘든 점 있으면 바로 헬퍼님, 작가에게 요청하기</li>
-        <li>드레스가 너무 타이트하면 꼭 헬퍼님께 말하기</li>
-        <li>물 너무 많이 마시지 않기 (화장실) — 살짝 목만 축이기</li>
-        <li>긴장 완화제(우황청심, 인데놀)는 평소 테스트로 복용해보기 (부작용 확인)</li>
-        <li>액체류 마실 때 빨대로 마시기 (드레스 오염 주의)</li>
-        <li>화장실은 참지 않고 헬퍼님께 말하기</li>
-        <li>중간중간 허리 굽혀서 쉬는 타이밍 갖기 (촬영 없을 때)</li>
-        <li>보통 본식 시간 40분 전까지 연출사진 촬영
-          <span class="sub">하객분들 오시는 시간을 계산해서 로스 없이 진행하니, 너무 길게 찍는 게 아닌가 걱정 안 하셔도 돼요</span>
-        </li>
-      </ul>
+
+      <div class="subgroup">
+        <div class="subgroup-title">도착 후 준비</div>
+        <ul>
+          <li>대기실 도착하면, 짐 정리, 직원 미팅, 드레스 정리 등
+            <span class="sub">10~15분 정도 소요! 일찍 도착해서 보조대기실에서 미리 정리하면 시간 세이브</span>
+          </li>
+          <li>꼭 찍고픈 사진이 있다면 레퍼런스를 업체에게 미리 전달!</li>
+          <li>거울 보면서 표정, 자세 미리 연습 (웃는 모습 3가지 정도)</li>
+        </ul>
+      </div>
+
+      <div class="subgroup">
+        <div class="subgroup-title">촬영 진행 순서</div>
+        <ul>
+          <li>신랑신부 연출 사진 찍고, 신랑은 하객맞이 장소로 이동</li>
+          <li>신부와 양가 어머님 촬영 후, 친구 지인분들 촬영 시작
+            <span class="sub">대기실 가족사진을 원한다면 미리 업체에게 전달 / 보통 어머님들만 찍고 아버님은 원판 때 촬영</span>
+          </li>
+          <li>신부는 하객보다 뒤에 위치! (얼굴 작게)
+            <span class="sub">지인과 팔짱을 껴서 자연스럽게 얼굴을 살짝 뒤로</span>
+          </li>
+          <li>보통 본식 시간 40분 전까지 연출사진 촬영
+            <span class="sub">하객분들 오시는 시간을 계산해서 로스 없이 진행하니, 너무 길게 찍는 게 아닌가 걱정 안 하셔도 돼요</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="subgroup">
+        <div class="subgroup-title">컨디션 &amp; 편의 관리</div>
+        <ul>
+          <li>휴대폰 또는 손거울 챙겨서, 사진 찍을 땐 허리 뒤로 숨기기
+            <span class="sub">중간중간 중요한 연락이나 메이크업 체크</span>
+          </li>
+          <li>초콜릿, 이클립스 캔디 지칠 때 하나씩 먹기 (당 충전)
+            <span class="sub">치아에 안 붙게 녹여 먹기</span>
+          </li>
+          <li>가방순이 있다면, 축의금 또는 중요한 짐 맡기기</li>
+          <li>불편하거나 힘든 점 있으면 바로 헬퍼님, 작가에게 요청하기</li>
+          <li>드레스가 너무 타이트하면 꼭 헬퍼님께 말하기</li>
+          <li>물 너무 많이 마시지 않기 (화장실) — 살짝 목만 축이기</li>
+          <li>긴장 완화제(우황청심, 인데놀)는 평소 테스트로 복용해보기 (부작용 확인)</li>
+          <li>액체류 마실 때 빨대로 마시기 (드레스 오염 주의)</li>
+          <li>화장실은 참지 않고 헬퍼님께 말하기</li>
+          <li>중간중간 허리 굽혀서 쉬는 타이밍 갖기 (촬영 없을 때)</li>
+        </ul>
+      </div>
+
     </div>
   </div>
 
