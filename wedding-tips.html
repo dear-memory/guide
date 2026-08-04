@@ -13,7 +13,7 @@
     --card:#FFFFFF;
     --line:#E2E2E0;
     --ink:#1A1A1A;
-    --ink-soft:#5C5C5A;
+    --ink-soft:#4A4A47;
     --accent:#6E8B80;
     --accent-deep:#4F6A60;
     --accent-tint:#EEF3F1;
@@ -39,14 +39,14 @@
     font-size:16px;letter-spacing:0.3em;color:var(--ink);text-transform:uppercase;
   }
   .hero h1{margin-top:18px;font-weight:700;font-size:26px;line-height:1.5;}
-  .hero p{margin-top:14px;color:var(--ink-soft);font-size:15px;line-height:1.85;max-width:480px;margin-left:auto;margin-right:auto;}
+  .hero p{margin-top:14px;color:var(--ink-soft);font-size:16px;line-height:1.9;max-width:480px;margin-left:auto;margin-right:auto;}
 
   /* 목차 */
   .toc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;}
-  .toc-title{font-size:12.5px;font-weight:700;color:var(--accent-deep);letter-spacing:0.05em;margin-bottom:12px;}
-  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;}
+  .toc-title{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:0.05em;margin-bottom:12px;}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
   .toc-grid a{
-    font-size:13px;color:var(--ink-soft);text-decoration:none;
+    font-size:14.5px;color:var(--ink-soft);text-decoration:none;
     display:flex;align-items:baseline;gap:6px;
   }
   .toc-grid a .n{color:var(--accent-deep);font-weight:700;flex:none;}
@@ -60,45 +60,45 @@
     border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
     font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;color:var(--accent-deep);
   }
-  .section-head h2{font-size:18px;font-weight:700;}
+  .section-head h2{font-size:19.5px;font-weight:700;}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
-  .card p.lead{font-size:14px;color:var(--ink-soft);line-height:1.85;margin-bottom:14px;}
+  .card p.lead{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px;}
   .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
   .card ul li{
-    font-size:14px;line-height:1.7;color:var(--ink-soft);
+    font-size:15.5px;line-height:1.8;color:var(--ink-soft);
     padding-left:22px;position:relative;
   }
   .card ul li::before{
     content:"✓";position:absolute;left:0;top:0;
-    color:var(--accent-deep);font-weight:700;font-size:13px;
+    color:var(--accent-deep);font-weight:700;font-size:14px;
   }
   .card ul li .sub{
-    display:block;margin-top:4px;padding-left:14px;font-size:12.5px;color:#8A8A87;
+    display:block;margin-top:4px;padding-left:14px;font-size:14px;color:#6B6B68;
   }
   .card .note{
     margin-top:14px;padding:14px 16px;background:var(--accent-tint);
     border-left:2px solid var(--accent);border-radius:2px;
-    font-size:13px;color:var(--ink-soft);line-height:1.85;
+    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
   }
   .photo-block{margin-top:16px;}
   .photo-block img{
     width:100%;display:block;border-radius:8px;border:1px solid var(--line);
   }
   .photo-block .caption{
-    margin-top:8px;font-size:12.5px;color:var(--ink-soft);
+    margin-top:8px;font-size:14px;color:var(--ink-soft);
     display:flex;align-items:center;gap:6px;
   }
   .photo-block .caption .icon{color:var(--accent-deep);flex:none;}
   .ordered{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px;}
   .ordered li{
-    font-size:13.5px;color:var(--ink-soft);padding:8px 12px;
+    font-size:15px;color:var(--ink-soft);padding:9px 12px;
     background:var(--accent-tint);border-radius:5px;
   }
 
   .checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
   .checklist-grid div{
-    font-size:13px;color:var(--ink-soft);padding:9px 12px;
+    font-size:14.5px;color:var(--ink-soft);padding:10px 12px;
     background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:5px;
   }
 
@@ -107,7 +107,7 @@
     font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
     font-size:14px;color:var(--ink);letter-spacing:0.2em;
   }
-  .footer p{margin-top:8px;font-size:13px;color:var(--ink-soft);}
+  .footer p{margin-top:8px;font-size:14px;color:var(--ink-soft);}
 
   @media (max-width:480px){
     .wrap{padding:0 16px;}
