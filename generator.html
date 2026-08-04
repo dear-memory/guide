@@ -172,6 +172,12 @@
       <div class="result-box" id="emailTextBox"></div>
       <button class="copy-btn" onclick="copyText('emailTextBox', this)">복사하기</button>
     </div>
+
+    <div class="result-card">
+      <h3><span class="dot"></span>메일 HTML 소스에 붙여넣을 코드 (버튼형)</h3>
+      <div class="result-box" id="emailHtmlBox" style="max-height:160px; overflow-y:auto;"></div>
+      <button class="copy-btn" onclick="copyText('emailHtmlBox', this)">복사하기</button>
+    </div>
   </div>
 
 </div>
@@ -207,8 +213,55 @@
       '📋 자세한 진행 안내사항은 아래 링크를 참고해 주세요\n' +
       guideUrl;
 
+    // HTML 안에서는 & 기호가 특수문자라서, 반드시 &amp; 로 바꿔야 링크가 안 깨짐
+    var guideUrlSafe = guideUrl.replace(/&/g, '&amp;');
+
+    var emailHtml =
+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAF9; padding:32px 0;">\n' +
+'  <tr>\n' +
+'    <td align="center">\n' +
+'      <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="max-width:480px; width:100%; background-color:#FFFFFF; border:1px solid #E2E2E0; border-radius:8px; overflow:hidden;">\n' +
+'        <tr>\n' +
+'          <td align="center" style="padding:40px 32px 24px; border-bottom:1px solid #EDEDEB;">\n' +
+'            <div style="font-family:Georgia, \'Times New Roman\', serif; font-style:italic; font-weight:bold; font-size:15px; letter-spacing:3px; color:#1A1A1A; text-transform:uppercase;">Dear Memory</div>\n' +
+'          </td>\n' +
+'        </tr>\n' +
+'        <tr>\n' +
+'          <td style="padding:32px 32px 8px; font-family:\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif; font-size:15px; line-height:1.8; color:#1A1A1A;">\n' +
+'            ' + couple + ' 신랑신부님, 안녕하세요 😊<br>\n' +
+'            본식스냅 스튜디오 디어메모리입니다. 원본 다운로드와 셀렉 그리고 앨범 보정까지의 진행 안내사항은 아래 버튼을 눌러 확인 부탁드려요 :)\n' +
+'          </td>\n' +
+'        </tr>\n' +
+'        <tr>\n' +
+'          <td align="center" style="padding:28px 32px 8px;">\n' +
+'            <!--[if mso]>\n' +
+'            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="' + guideUrlSafe + '" style="height:50px;v-text-anchor:middle;width:280px;" arcsize="12%" fillcolor="#1A1A1A" stroke="f">\n' +
+'            <w:anchorlock/>\n' +
+'            <center style="color:#ffffff;font-family:sans-serif;font-size:15px;font-weight:bold;">자세한 안내사항 보기</center>\n' +
+'            </v:roundrect>\n' +
+'            <![endif]-->\n' +
+'            <!--[if !mso]><!-- -->\n' +
+'            <a href="' + guideUrlSafe + '" target="_blank" style="display:inline-block; background-color:#1A1A1A; color:#FFFFFF; font-family:\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif; font-size:15px; font-weight:bold; text-decoration:none; padding:15px 40px; border-radius:6px;">자세한 안내사항 보기</a>\n' +
+'            <!--<![endif]-->\n' +
+'          </td>\n' +
+'        </tr>\n' +
+'        <tr>\n' +
+'          <td align="center" style="padding:8px 32px 36px; font-family:\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif; font-size:12px; color:#8A8A87;">\n' +
+'            버튼이 눌리지 않으면 이 주소를 복사해서 열어주세요<br>\n' +
+'            <a href="' + guideUrlSafe + '" style="color:#8A8A87;">' + guideUrlSafe + '</a>\n' +
+'          </td>\n' +
+'        </tr>\n' +
+'        <tr>\n' +
+'          <td align="center" style="padding:24px 32px 32px; border-top:1px solid #EDEDEB; font-family:\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif; font-size:12px; color:#9A9A96;">Dear Memory · dearmemory@kakao.com</td>\n' +
+'        </tr>\n' +
+'      </table>\n' +
+'    </td>\n' +
+'  </tr>\n' +
+'</table>';
+
     document.getElementById('guideUrlBox').textContent = guideUrl;
     document.getElementById('emailTextBox').textContent = emailText;
+    document.getElementById('emailHtmlBox').textContent = emailHtml;
     document.getElementById('result').classList.add('show');
   }
 
