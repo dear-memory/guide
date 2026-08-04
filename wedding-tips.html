@@ -63,11 +63,16 @@
   .section-head h2{font-size:19.5px;font-weight:700;}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
-  .subgroup{margin-bottom:20px;}
+  .subgroup{margin-bottom:26px;padding-top:22px;border-top:1px solid var(--line);}
+  .subgroup:first-child{padding-top:0;border-top:none;}
   .subgroup:last-child{margin-bottom:0;}
   .subgroup-title{
-    font-size:13px;font-weight:700;color:var(--accent-deep);
-    letter-spacing:0.02em;margin-bottom:10px;
+    display:inline-block;
+    font-size:12.5px;font-weight:700;color:var(--accent-deep);
+    letter-spacing:0.03em;margin-bottom:14px;
+    background:var(--accent-tint);
+    padding:5px 12px;
+    border-radius:20px;
   }
   .card p.lead{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px;}
   .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
@@ -402,18 +407,29 @@
   <div class="section" id="s13">
     <div class="section-head"><div class="section-num">13</div><h2>💡 꼭 기억하기!</h2></div>
     <div class="card">
-      <ul>
-        <li>평생 한 번인 결혼식! 긴장은 조금 내려놓고 소중한 시간을 즐기기</li>
-        <li>데이트처럼 서로 놀면서 대화하다 보면 긴장이 조금 풀려요!</li>
-        <li>계속 촬영이 있기 때문에, 이동하거나 함께 있는 시간을 많이 갖기</li>
-        <li>작은 일들은 지인들에게 미리 부탁해두기</li>
-        <li>당일 아쉽고 부족한 부분이 있더라도 맘 편히 긍정적으로 생각하기</li>
-        <li>눈물이 날 것 같을 때 고개를 살짝 아래로
-          <span class="sub">헬퍼님 또는 직원, 작가가 휴지를 전달해드려요</span>
-        </li>
-        <li>드레스의 허리라인은 생각보다 높으니 위치를 꼭 기억하기</li>
-        <li>드레스 허리 기준으로 상체를 살짝 뒤로, 어깨와 쇄골 힘 빼기</li>
-      </ul>
+
+      <div class="subgroup">
+        <div class="subgroup-title">마음가짐</div>
+        <ul>
+          <li>평생 한 번인 결혼식! 긴장은 조금 내려놓고 소중한 시간을 즐기기</li>
+          <li>데이트처럼 서로 놀면서 대화하다 보면 긴장이 조금 풀려요!</li>
+          <li>계속 촬영이 있기 때문에, 이동하거나 함께 있는 시간을 많이 갖기</li>
+          <li>작은 일들은 지인들에게 미리 부탁해두기</li>
+          <li>당일 아쉽고 부족한 부분이 있더라도 맘 편히 긍정적으로 생각하기</li>
+        </ul>
+      </div>
+
+      <div class="subgroup">
+        <div class="subgroup-title">감정 &amp; 드레스 관리</div>
+        <ul>
+          <li>눈물이 날 것 같을 때 고개를 살짝 아래로
+            <span class="sub">헬퍼님 또는 직원, 작가가 휴지를 전달해드려요</span>
+          </li>
+          <li>드레스의 허리라인은 생각보다 높으니 위치를 꼭 기억하기</li>
+          <li>드레스 허리 기준으로 상체를 살짝 뒤로, 어깨와 쇄골 힘 빼기</li>
+        </ul>
+      </div>
+
     </div>
   </div>
 
