@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Memory | 본식스냅 촬영 팁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --cream:#FAFAF9;
+    --card:#FFFFFF;
+    --line:#E2E2E0;
+    --ink:#1A1A1A;
+    --ink-soft:#5C5C5A;
+    --accent:#6E8B80;
+    --accent-deep:#4F6A60;
+    --accent-tint:#EEF3F1;
+    --accent-line:#D7E2DD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.7;
+    font-size:16px;
+    padding:0 0 90px;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px;}
+
+  .hero{text-align:center;padding:64px 24px 40px;border-bottom:1px solid var(--line);}
+  .hero .brand{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:16px;letter-spacing:0.3em;color:var(--ink);text-transform:uppercase;
+  }
+  .hero h1{margin-top:18px;font-weight:700;font-size:26px;line-height:1.5;}
+  .hero p{margin-top:14px;color:var(--ink-soft);font-size:15px;line-height:1.85;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  /* 목차 */
+  .toc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;}
+  .toc-title{font-size:12.5px;font-weight:700;color:var(--accent-deep);letter-spacing:0.05em;margin-bottom:12px;}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;}
+  .toc-grid a{
+    font-size:13px;color:var(--ink-soft);text-decoration:none;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .toc-grid a .n{color:var(--accent-deep);font-weight:700;flex:none;}
+  .toc-grid a:hover{color:var(--ink);}
+
+  .section{padding:44px 0 0;scroll-margin-top:20px;}
+  .section:first-of-type{padding-top:40px;}
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .section-num{
+    flex:none;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;color:var(--accent-deep);
+  }
+  .section-head h2{font-size:18px;font-weight:700;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
+  .card p.lead{font-size:14px;color:var(--ink-soft);line-height:1.85;margin-bottom:14px;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .card ul li{
+    font-size:14px;line-height:1.7;color:var(--ink-soft);
+    padding-left:22px;position:relative;
+  }
+  .card ul li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    color:var(--accent-deep);font-weight:700;font-size:13px;
+  }
+  .card ul li .sub{
+    display:block;margin-top:4px;padding-left:14px;font-size:12.5px;color:#8A8A87;
+  }
+  .card .note{
+    margin-top:14px;padding:14px 16px;background:var(--accent-tint);
+    border-left:2px solid var(--accent);border-radius:2px;
+    font-size:13px;color:var(--ink-soft);line-height:1.85;
+  }
+  .photo-block{margin-top:16px;}
+  .photo-block img{
+    width:100%;display:block;border-radius:8px;border:1px solid var(--line);
+  }
+  .photo-block .caption{
+    margin-top:8px;font-size:12.5px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:6px;
+  }
+  .photo-block .caption .icon{color:var(--accent-deep);flex:none;}
+  .ordered{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+  .ordered li{
+    font-size:13.5px;color:var(--ink-soft);padding:8px 12px;
+    background:var(--accent-tint);border-radius:5px;
+  }
+
+  .checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
+  .checklist-grid div{
+    font-size:13px;color:var(--ink-soft);padding:9px 12px;
+    background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:5px;
+  }
+
+  .footer{text-align:center;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);}
+  .footer .brand{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:14px;color:var(--ink);letter-spacing:0.2em;
+  }
+  .footer p{margin-top:8px;font-size:13px;color:var(--ink-soft);}
+
+  @media (max-width:480px){
+    .wrap{padding:0 16px;}
+    .hero{padding:52px 20px 32px;}
+    .hero h1{font-size:22px;}
+    .toc-grid{grid-template-columns:1fr;}
+    .checklist-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">Dear Memory</div>
+  <h1>📢 결혼식 전 읽어보면 좋은 팁<br>🤵🏻‍♂️ 👰🏻‍♀️</h1>
+  <p>안녕하세요 신랑신부님 :) 본식스냅 잘 촬영하는 팁을 간략하게 준비했어요. 결혼식 떨리고 걱정되고 설레고 정신 없으실텐데, 가벼운 맘으로 한번 읽어주세요~<br><br>본식스냅 사진은 스튜디오 촬영과는 많이 다르답니다. 흘러가는 시간 흐름에 맞춰 자연스럽게 찰나의 순간을 담아내는 중요한 행사 사진이에요 📸😊</p>
+</div>
+
+<div class="wrap">
+
+  <div class="toc">
+    <div class="toc-title">목차</div>
+    <div class="toc-grid">
+      <a href="#s0"><span class="n">0</span>사전 준비</a>
+      <a href="#s1"><span class="n">1</span>도착 / 촬영</a>
+      <a href="#s2"><span class="n">2</span>대기실</a>
+      <a href="#s3"><span class="n">3</span>신랑 입장</a>
+      <a href="#s4"><span class="n">4</span>신부 입장</a>
+      <a href="#s5"><span class="n">5</span>맞절</a>
+      <a href="#s6"><span class="n">6</span>혼인서약서 낭독</a>
+      <a href="#s7"><span class="n">7</span>주례 및 부모님 덕담</a>
+      <a href="#s8"><span class="n">8</span>축가</a>
+      <a href="#s9"><span class="n">9</span>부모님께 인사</a>
+      <a href="#s10"><span class="n">10</span>퇴장 행진</a>
+      <a href="#s11"><span class="n">11</span>플라워샤워</a>
+      <a href="#s12"><span class="n">12</span>원판 촬영 순서</a>
+      <a href="#s13"><span class="n">13</span>꼭 기억하기</a>
+      <a href="#s14"><span class="n">14</span>소품컷 준비</a>
+      <a href="#s15"><span class="n">15</span>준비하면 좋은 것들</a>
+    </div>
+  </div>
+
+  <!-- 0. 사전 준비 -->
+  <div class="section" id="s0">
+    <div class="section-head"><div class="section-num">0</div><h2>사전 준비 (0순위)</h2></div>
+    <div class="card">
+      <ul>
+        <li>컨디션 관리 — 하루 전날은 충분한 휴식</li>
+        <li>짜고 자극적인 음식은 피해주세요~</li>
+        <li>드레스, 예복 갈아입기 쉬운 앞이 오픈되는 난방류 준비!</li>
+        <li>짐이 생각보다 많으니 차량 트렁크 비우기</li>
+        <li>원하는 헤어, 메이크업 사진으로 가져가서 보여주기</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1. 도착/촬영 -->
+  <div class="section" id="s1">
+    <div class="section-head"><div class="section-num">1</div><h2>도착 / 촬영</h2></div>
+    <div class="card">
+      <p class="lead">본식 스냅은 보통 본식시간 기준 90분 전 촬영을 시작해요.</p>
+      <ul>
+        <li>홀 도착하면, 직원 안내 받아 주차와 짐 전달
+          <span class="sub">포토테이블 액자는 직원에게 미리 전달</span>
+        </li>
+        <li>식권 수령 후 미리 지인들에게 부탁하기</li>
+      </ul>
+      <div class="note">🔸 홀 앞에서 차량 하차씬을 원하면, 미리 꼭 요청해주세요! 도착 시간·날씨·홀 앞 촬영장소 여부에 따라 촬영 유무가 결정돼요. (차량 하차씬은 요청한 경우에만 촬영)</div>
+    </div>
+  </div>
+
+  <!-- 2. 대기실 -->
+  <div class="section" id="s2">
+    <div class="section-head"><div class="section-num">2</div><h2>대기실</h2></div>
+    <div class="card">
+      <ul>
+        <li>대기실 도착하면, 짐 정리, 직원 미팅, 드레스 정리 등
+          <span class="sub">10~15분 정도 소요! 일찍 도착해서 보조대기실에서 미리 정리하면 시간 세이브</span>
+        </li>
+        <li>꼭 찍고픈 사진이 있다면 레퍼런스를 업체에게 미리 전달!</li>
+        <li>거울 보면서 표정, 자세 미리 연습 (웃는 모습 3가지 정도)</li>
+        <li>신랑신부 연출 사진 찍고, 신랑은 하객맞이 장소로 이동</li>
+        <li>신부와 양가 어머님 촬영 후, 친구 지인분들 촬영 시작
+          <span class="sub">대기실 가족사진을 원한다면 미리 업체에게 전달 / 보통 어머님들만 찍고 아버님은 원판 때 촬영</span>
+        </li>
+        <li>신부는 하객보다 뒤에 위치! (얼굴 작게)
+          <span class="sub">지인과 팔짱을 껴서 자연스럽게 얼굴을 살짝 뒤로</span>
+        </li>
+        <li>휴대폰 또는 손거울 챙겨서, 사진 찍을 땐 허리 뒤로 숨기기
+          <span class="sub">중간중간 중요한 연락이나 메이크업 체크</span>
+        </li>
+        <li>초콜릿, 이클립스 캔디 지칠 때 하나씩 먹기 (당 충전)
+          <span class="sub">치아에 안 붙게 녹여 먹기</span>
+        </li>
+        <li>가방순이 있다면, 축의금 또는 중요한 짐 맡기기</li>
+        <li>불편하거나 힘든 점 있으면 바로 헬퍼님, 작가에게 요청하기</li>
+        <li>드레스가 너무 타이트하면 꼭 헬퍼님께 말하기</li>
+        <li>물 너무 많이 마시지 않기 (화장실) — 살짝 목만 축이기</li>
+        <li>긴장 완화제(우황청심, 인데놀)는 평소 테스트로 복용해보기 (부작용 확인)</li>
+        <li>액체류 마실 때 빨대로 마시기 (드레스 오염 주의)</li>
+        <li>화장실은 참지 않고 헬퍼님께 말하기</li>
+        <li>중간중간 허리 굽혀서 쉬는 타이밍 갖기 (촬영 없을 때)</li>
+        <li>보통 본식 시간 40분 전까지 연출사진 촬영
+          <span class="sub">하객분들 오시는 시간을 계산해서 로스 없이 진행하니, 너무 길게 찍는 게 아닌가 걱정 안 하셔도 돼요</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. 신랑 입장 -->
+  <div class="section" id="s3">
+    <div class="section-head"><div class="section-num">3</div><h2>신랑 입장 (본식 시작)</h2></div>
+    <div class="card">
+      <ul>
+        <li>옷 매무새, 메이크업 헤어 확인
+          <span class="sub">하객맞이 때 포옹·악수로 흐트러지는 경우 체크</span>
+        </li>
+        <li>로드 정중앙으로 당당하게, 어깨 허리 펴고! 속도는 보통 걸음</li>
+        <li>고개 숙이면 그림자가 생길 수 있으니 주로 정면을 바라보고 입장</li>
+        <li>입장 중간에 하객석으로 인사가 있다면 멈춰서 천천히</li>
+        <li>댄스 등 이벤트가 있다면 꼭 업체에게 미리 전달하기</li>
+        <li>걷는 모습을 상상하며 집에서 연습해보기</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. 신부 입장 -->
+  <div class="section" id="s4">
+    <div class="section-head"><div class="section-num">4</div><h2>신부 입장</h2></div>
+    <div class="card">
+      <ul>
+        <li>버진로드에서 '출발' 멘트 나오고 3초 쉬고 출발
+          <span class="sub">뒤에 헬퍼님이 드레스 정리 등을 천천히 진행</span>
+        </li>
+        <li>아빠와 너무 붙어 있지 않기 (드레스 밟힐 가능성)</li>
+        <li>아빠 따라서 천천히 걷는다는 느낌 (아빠에게 편하게 의지)</li>
+        <li>아빠와 잡은 손 너무 높지 않게! (팔꿈치 너무 들지 않기)
+          <span class="sub">팔꿈치가 옆구리 정도에 위치하면 우아하게 입장 가능</span>
+        </li>
+        <li>부케·드레스 잡은 손은 배꼽 정도 위치하기
+          <span class="sub">배꼽보다 올라가면 어깨와 쇄골이 올라가요</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. 맞절 -->
+  <div class="section" id="s5">
+    <div class="section-head"><div class="section-num">5</div><h2>맞절</h2></div>
+    <div class="card">
+      <ul>
+        <li>서로 마주볼 때 따뜻한 미소 짓기 — 바라보는 하객도 절로 미소</li>
+        <li>인사할 때 시선을 바닥 쪽으로 향하게 — 훨씬 자연스러워요</li>
+        <li>3초 정도 유지하고 일어나면, 좀 더 정성스럽게 보여요</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. 혼인서약서 낭독 -->
+  <div class="section" id="s6">
+    <div class="section-head"><div class="section-num">6</div><h2>혼인서약서 낭독</h2></div>
+    <div class="card">
+      <ul>
+        <li>너무 높게 들면 얼굴이 가려질 수 있어요</li>
+        <li>서약서 잡은 손은 신부의 배꼽 높이가 적당해요</li>
+        <li>낭독 중 상대방을 사랑스럽게 바라볼 수 있다면 베스트!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. 주례 및 부모님 덕담 -->
+  <div class="section" id="s7">
+    <div class="section-head"><div class="section-num">7</div><h2>주례 및 부모님 덕담</h2></div>
+    <div class="card">
+      <ul>
+        <li>눈을 보면 눈물 흘릴까 고개를 너무 아래로 보기보다, 짧은 순간만이라도 경청하는 모습을</li>
+        <li>신부는 신랑의 손을 잡거나 팔짱을 끼면 다정해 보여요</li>
+        <li>신부는 자세를 신경 써주세요 — 긴장하면 어깨가 말릴 수 있어요</li>
+        <li>부케는 배꼽 위치, 쇄골과 어깨의 긴장을 체크해주세요</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. 축가 -->
+  <div class="section" id="s8">
+    <div class="section-head"><div class="section-num">8</div><h2>축가</h2></div>
+    <div class="card">
+      <ul>
+        <li>생각보다 여유 있는 시간이라, 생각·감정을 서로 대화 나눠도 좋아요!</li>
+        <li>축가 즐기기 :)</li>
+        <li>중간중간 서로 얼굴을 마주보면 예쁜 장면을 담을 수 있어요!</li>
+        <li>신랑이 신부를 자주 체크하며 컨디션과 감정을 살펴주기~</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. 부모님께 인사 -->
+  <div class="section" id="s9">
+    <div class="section-head"><div class="section-num">9</div><h2>부모님께 인사</h2></div>
+    <div class="card">
+      <p class="lead">앉아 계신 부모님께 인사드릴 때 슬퍼지거나 눈물이 날까봐 마주치지 못하시는 분들도 있지만, 퇴장 전 마지막이기 때문에 조금 슬퍼져도 괜찮아요. 감정을 억제하다 보면 표정이 더 안 좋아질 수 있으니 자연스럽게 받아들이는 게 좋아요. 퇴장행진 전 헬퍼님이 오셔서 메이크업 등을 전체적으로 체크해주시기 때문에, 약간의 눈물은 괜찮아요. 그날의 다양한 감정과 이야기를 자연스럽게 담는 것이 본식스냅의 진정한 의미라고 생각해요 :)</p>
+      <ul>
+        <li>허리 숙여 인사할 때 90도로 천천히</li>
+        <li>앞에 있는 부모님 먼저 동시에 안아드리기 (네 분 모두)</li>
+        <li>5초 정도 길게 토닥토닥 포옹하기</li>
+        <li>신랑신부는 그 자리에 가만히 있고, 부모님이 자리를 옮겨서 포옹하기</li>
+        <li>양가 부모님께 이런 내용들 미리 공유하기</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. 퇴장 행진 -->
+  <div class="section" id="s10">
+    <div class="section-head"><div class="section-num">10</div><h2>퇴장 행진</h2></div>
+    <div class="card">
+      <p class="lead">긴장이 좀 풀리고 자연스럽고 벅차오르는 느낌이에요! 마지막을 즐겨볼까요.</p>
+      <ul>
+        <li>신랑은 신부를 에스코트하며 천천히 걷기</li>
+        <li>팔짱 낀 신랑의 팔은 명치 위치에 유지하기</li>
+        <li>중간중간 서로 마주보면 예쁜 장면 연출 가능</li>
+        <li>두 사람이 같은 방향으로 인사하기</li>
+        <li>하객들에게 손·눈인사해도 되고 자유롭게!</li>
+        <li>입가의 미소는 너무 사랑스러운 사진이 돼요</li>
+      </ul>
+      <div class="photo-block">
+        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/b61da138b3d2c.jpg" alt="신부님 드레스 예시">
+        <div class="caption"><span class="icon">🔵</span>신부님 드레스 너무 높게 들지 않기</div>
+      </div>
+      <div class="photo-block">
+        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/3979f419ff601.jpg" alt="신랑님 손 위치 예시">
+        <div class="caption"><span class="icon">🔵</span>신랑님 주먹쥐기, 명치 위치, 너무 올리거나 내리지 않기</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. 플라워샤워 -->
+  <div class="section" id="s11">
+    <div class="section-head"><div class="section-num">11</div><h2>플라워샤워</h2></div>
+    <div class="card">
+      <ul>
+        <li>컨셉이 아니라 진짜 입맞춤으로</li>
+        <li>신부의 정수리 방향을 살짝 카메라 쪽으로 기울여서</li>
+        <li>신부의 카메라 쪽 어깨는 힘을 빼기 (목 라인이 길어 보여요)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 12. 원판 촬영 순서 -->
+  <div class="section" id="s12">
+    <div class="section-head"><div class="section-num">12</div><h2>원판 촬영 순서 (단체 사진)</h2></div>
+    <div class="card">
+      <ul>
+        <li>식이 다 끝나고 다같이 촬영하는 기념 단체사진이에요</li>
+        <li>순서를 바꾸고 싶다면 미리 업체에게 전달해주세요</li>
+      </ul>
+      <ol class="ordered">
+        <li>주례 + 신랑신부 (주례님 있으신 경우)</li>
+        <li>신랑신부</li>
+        <li>신랑신부 + 양가부모님</li>
+        <li>신랑신부 + 전체가족</li>
+        <li>신랑신부 + 신랑 직계가족</li>
+        <li>신랑신부 + 신부 직계가족</li>
+        <li>신랑신부 + 직장동료 및 지인</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 13. 꼭 기억하기 -->
+  <div class="section" id="s13">
+    <div class="section-head"><div class="section-num">13</div><h2>💡 꼭 기억하기!</h2></div>
+    <div class="card">
+      <ul>
+        <li>평생 한 번인 결혼식! 긴장은 조금 내려놓고 소중한 시간을 즐기기</li>
+        <li>데이트처럼 서로 놀면서 대화하다 보면 긴장이 조금 풀려요!</li>
+        <li>계속 촬영이 있기 때문에, 이동하거나 함께 있는 시간을 많이 갖기</li>
+        <li>작은 일들은 지인들에게 미리 부탁해두기</li>
+        <li>당일 아쉽고 부족한 부분이 있더라도 맘 편히 긍정적으로 생각하기</li>
+        <li>눈물이 날 것 같을 때 고개를 살짝 아래로
+          <span class="sub">헬퍼님 또는 직원, 작가가 휴지를 전달해드려요</span>
+        </li>
+        <li>드레스의 허리라인은 생각보다 높으니 위치를 꼭 기억하기</li>
+        <li>드레스 허리 기준으로 상체를 살짝 뒤로, 어깨와 쇄골 힘 빼기</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 14. 소품컷 준비 -->
+  <div class="section" id="s14">
+    <div class="section-head"><div class="section-num">14</div><h2>💐💍 소품컷 준비</h2></div>
+    <div class="card">
+      <p class="lead">반지, 반지케이스, 청첩장을 작은 쇼핑백에 담아 오시면 부케와 함께 소품컷을 담아드리고 있어요~</p>
+      <div class="photo-block" style="max-width:260px;margin-left:auto;margin-right:auto;">
+        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/68cfcc9b33f0d.jpg" alt="소품 담을 쇼핑백 예시">
+      </div>
+    </div>
+  </div>
+
+  <!-- 15. 준비하면 좋은 것들 -->
+  <div class="section" id="s15">
+    <div class="section-head"><div class="section-num">15</div><h2>준비하면 좋은 것들</h2></div>
+    <div class="card">
+      <div class="checklist-grid">
+        <div>캔디, 초콜릿 — 당 떨어질 때</div>
+        <div>슬리퍼 — 발 아플 때 편한 신발</div>
+        <div>작은 손거울 — 중간중간 얼굴 체크</div>
+        <div>빨대 — 물 마실 때 필요</div>
+        <div>면봉 — 화장 수정</div>
+        <div>인공눈물 — 눈에 뭐 들어갔을 때</div>
+        <div>큐티클오일, 핸드크림, 기름종이</div>
+        <div>갈아입을 편한 옷, 편한 신발</div>
+        <div>청심환, 소화제 (미리 복용 경험 있는 것으로)</div>
+      </div>
+      <div class="note">본식 끝나고 발이 아프면 헬퍼님께 말씀드려서 바로 교체 가능해요. 대기실에 앉아있을 때 발이 안 나오는 편한 신발도 괜찮아요. 청심환·소화제는 간혹 몸에 안 받는 분들도 있으니, 미리 드셔본 경험이 있는 약으로 준비해주세요!</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">Dear Memory</div>
+    <p>소중한 하루를 가장 가까이에서 담겠습니다</p>
+  </div>
+
+</div>
+
+</body>
+</html>
