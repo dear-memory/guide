@@ -1,171 +1,614 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dear Memory | 본식스냅 촬영 팁</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dear Memory — 본식스냅 촬영 팁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
-  :root{
-    --cream:#FAFAF9;
-    --card:#FFFFFF;
-    --line:#E2E2E0;
-    --ink:#1A1A1A;
-    --ink-soft:#4A4A47;
-    --accent:#6E8B80;
-    --accent-deep:#4F6A60;
-    --accent-tint:#EEF3F1;
-    --accent-line:#D7E2DD;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
-    line-height:1.7;
-    font-size:16px;
-    padding:0 0 90px;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-  }
-  .wrap{max-width:680px;margin:0 auto;padding:0 24px;}
-
-  .hero{text-align:center;padding:64px 24px 40px;border-bottom:1px solid var(--line);}
-  .hero .brand{
-    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
-    font-size:16px;letter-spacing:0.3em;color:var(--ink);text-transform:uppercase;
-  }
-  .hero h1{margin-top:18px;font-weight:700;font-size:26px;line-height:1.5;}
-  .hero p{margin-top:14px;color:var(--ink-soft);font-size:16px;line-height:1.9;max-width:480px;margin-left:auto;margin-right:auto;}
-
-  /* 목차 */
-  .toc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;}
-  .toc-title{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:0.05em;margin-bottom:12px;}
-  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
-  .toc-grid a{
-    font-size:14.5px;color:var(--ink-soft);text-decoration:none;
-    display:flex;align-items:baseline;gap:6px;
-  }
-  .toc-grid a .n{color:var(--accent-deep);font-weight:700;flex:none;}
-  .toc-grid a:hover{color:var(--ink);}
-
-  .section{padding:44px 0 0;scroll-margin-top:20px;}
-  .section:first-of-type{padding-top:40px;}
-  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
-  .section-num{
-    flex:none;width:34px;height:34px;border-radius:50%;
-    border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
-    font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;color:var(--accent-deep);
-  }
-  .section-head h2{font-size:19.5px;font-weight:700;}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;}
-  .subgroup{margin-bottom:26px;padding-top:22px;border-top:1px solid var(--line);}
-  .subgroup:first-child{padding-top:0;border-top:none;}
-  .subgroup:last-child{margin-bottom:0;}
-  .subgroup-title{
-    display:inline-block;
-    font-size:12.5px;font-weight:700;color:var(--accent-deep);
-    letter-spacing:0.03em;margin-bottom:14px;
-    background:var(--accent-tint);
-    padding:5px 12px;
-    border-radius:20px;
-  }
-  .card p.lead{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px;}
-  .card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
-  .card ul li{
-    font-size:15.5px;line-height:1.8;color:var(--ink-soft);
-    padding-left:22px;position:relative;
-  }
-  .card ul li::before{
-    content:"✓";position:absolute;left:0;top:0;
-    color:var(--accent-deep);font-weight:700;font-size:14px;
-  }
-  .card ul li .sub{
-    display:block;margin-top:4px;padding-left:14px;font-size:14px;color:#6B6B68;
-  }
-  .card .note{
-    margin-top:14px;padding:14px 16px;background:var(--accent-tint);
-    border-left:2px solid var(--accent);border-radius:2px;
-    font-size:14.5px;color:var(--ink-soft);line-height:1.9;
-  }
-  .photo-block{margin-top:16px;}
-  .photo-block img{
-    width:100%;display:block;border-radius:8px;border:1px solid var(--line);
-  }
-  .photo-block .caption{
-    margin-top:8px;font-size:14px;color:var(--ink-soft);
-    display:flex;align-items:center;gap:6px;
-  }
-  .photo-block .caption .icon{color:var(--accent-deep);flex:none;}
-  .ordered{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px;}
-  .ordered li{
-    font-size:15px;color:var(--ink-soft);padding:9px 12px;
-    background:var(--accent-tint);border-radius:5px;
+  :root {
+    --bg: #FAFAF8;
+    --bg-warm: #F5F2EB;
+    --card: #FFFFFF;
+    --line: #E6E3DC;
+    --line-soft: #F0EDE6;
+    --ink: #191918;
+    --ink-soft: #4A4742;
+    --ink-muted: #7C7770;
+    --gold: #8E795E;
+    --gold-deep: #6E5C45;
+    --gold-tint: #F7F4EE;
+    --gold-line: #E5DCCD;
   }
 
-  .checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;}
-  .checklist-grid div{
-    font-size:14.5px;color:var(--ink-soft);padding:10px 12px;
-    background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:5px;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.72;
+    font-size: 15.5px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .footer{text-align:center;margin-top:64px;padding-top:28px;border-top:1px solid var(--line);}
-  .footer .brand{
-    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
-    font-size:14px;color:var(--ink);letter-spacing:0.2em;
+  /* 상단 읽기 진행 바 */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    background: var(--gold);
+    z-index: 60;
+    transition: width 0.08s linear;
   }
-  .footer p{margin-top:8px;font-size:14px;color:var(--ink-soft);}
 
-  @media (max-width:480px){
-    .wrap{padding:0 16px;}
-    .hero{padding:52px 20px 32px;}
-    .hero h1{font-size:22px;}
-    .toc-grid{grid-template-columns:1fr;}
-    .checklist-grid{grid-template-columns:1fr;}
+  /* 고정 헤더 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 248, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  .header-logo img {
+    height: 30px;
+    width: auto;
+    display: block;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .header-pill:hover {
+    border-color: var(--ink);
+    background: var(--bg-warm);
+  }
+
+  /* 히어로 */
+  .hero {
+    background: linear-gradient(180deg, #F5F2EB 0%, #FAFAF8 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 52px 20px 44px;
+    text-align: center;
+  }
+  .hero-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.26em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin-top: 14px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+  .hero-meta {
+    margin-top: 22px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* 본문 컨테이너 */
+  .wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 20px 88px;
+  }
+
+  /* 목차 카드 */
+  .toc-card {
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 10px 28px rgba(25, 25, 24, 0.04);
+  }
+  .toc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .toc-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .toc-head span {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: background 0.16s, color 0.16s;
+  }
+  .toc-link:hover {
+    background: var(--gold-tint);
+    color: var(--ink);
+  }
+  .toc-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--gold-tint);
+    border-radius: 6px;
+    min-width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  /* 단계 디바이더 */
+  .phase-banner {
+    margin-top: 48px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase-banner span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .phase-banner::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* 각 섹션 */
+  .section {
+    padding-top: 26px;
+    scroll-margin-top: 76px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 24px 26px;
+    box-shadow: 0 8px 24px rgba(25, 25, 24, 0.03);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .section-num {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .section-head h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lead {
+    font-size: 14.8px;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .subgroup {
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .subgroup:first-of-type {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+  .subgroup-title {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-line);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 13px;
+  }
+
+  .tip-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tip-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.8px;
+    line-height: 1.78;
+    color: var(--ink-soft);
+  }
+  .tip-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .tip-list li .sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .note {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--gold-tint);
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  /* 예시 사진 */
+  .photo-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .photo-block {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .photo-block img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .photo-block .caption {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .photo-single {
+    margin: 18px auto 0;
+    max-width: 280px;
+  }
+
+  /* 원판 순서 리스트 */
+  .ordered {
+    list-style: none;
+    counter-reset: ord;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ordered li {
+    counter-increment: ord;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+    font-size: 14.5px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .ordered li::before {
+    content: counter(ord);
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--gold-tint);
+    color: var(--gold-deep);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* 인터랙티브 체크리스트 (15. 준비하면 좋은 것들) */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 13.8px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.16s, background 0.16s;
+    user-select: none;
+  }
+  .check-item:hover {
+    border-color: var(--gold);
+  }
+  .check-item.checked {
+    background: var(--gold-tint);
+    border-color: var(--gold);
+    color: var(--ink-muted);
+    text-decoration: line-through;
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border-radius: 5px;
+    border: 1.5px solid #CFCBC3;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: transparent;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-box {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .check-hint {
+    margin-bottom: 12px;
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* 푸터 */
+  .footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .footer img {
+    height: 32px;
+    width: auto;
+    margin: 0 auto;
+    display: block;
+    opacity: 0.85;
+  }
+  .footer p {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* 맨 위로 버튼 */
+  .to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(25, 25, 24, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 45;
+  }
+  .to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 18px 34px; }
+    .hero h1 { font-size: 23px; }
+    .wrap { padding: 0 16px 76px; }
+    .card { padding: 20px 18px; border-radius: 18px; }
+    .toc-card { padding: 18px; border-radius: 18px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<div class="hero">
-  <div class="brand">Dear Memory</div>
-  <h1>📢 결혼식 전 읽어보면 좋은 팁<br>🤵🏻‍♂️ 👰🏻‍♀️</h1>
-  <p>안녕하세요 신랑신부님 :) 본식스냅 잘 촬영하는 팁을 간략하게 준비했어요. 결혼식 떨리고 걱정되고 설레고 정신 없으실텐데, 가벼운 맘으로 한번 읽어주세요~<br><br>본식스냅 사진은 스튜디오 촬영과는 많이 다르답니다. 흘러가는 시간 흐름에 맞춰 자연스럽게 찰나의 순간을 담아내는 중요한 행사 사진이에요 📸😊</p>
-</div>
+<div class="progress-bar" id="progress-bar"></div>
 
-<div class="wrap">
-
-  <div class="toc">
-    <div class="toc-title">목차</div>
-    <div class="toc-grid">
-      <a href="#s0"><span class="n">0</span>사전 준비</a>
-      <a href="#s1"><span class="n">1</span>도착 / 촬영</a>
-      <a href="#s2"><span class="n">2</span>대기실</a>
-      <a href="#s3"><span class="n">3</span>신랑 입장</a>
-      <a href="#s4"><span class="n">4</span>신부 입장</a>
-      <a href="#s5"><span class="n">5</span>맞절</a>
-      <a href="#s6"><span class="n">6</span>혼인서약서 낭독</a>
-      <a href="#s7"><span class="n">7</span>주례 및 부모님 덕담</a>
-      <a href="#s8"><span class="n">8</span>축가</a>
-      <a href="#s9"><span class="n">9</span>부모님께 인사</a>
-      <a href="#s10"><span class="n">10</span>퇴장 행진</a>
-      <a href="#s11"><span class="n">11</span>플라워샤워</a>
-      <a href="#s12"><span class="n">12</span>원판 촬영 순서</a>
-      <a href="#s13"><span class="n">13</span>꼭 기억하기</a>
-      <a href="#s14"><span class="n">14</span>소품컷 준비</a>
-      <a href="#s15"><span class="n">15</span>준비하면 좋은 것들</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="header-logo" aria-label="Dear Memory">
+      <img src="data:image/png;base64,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" alt="Dear Memory Photography" />
+    </a>
+    <div class="header-actions">
+      <a href="#toc" class="header-pill">목차</a>
+      <a href="#s15" class="header-pill">준비물 체크</a>
     </div>
   </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Wedding Day Guide · Dear Memory</div>
+    <h1>결혼식 전 읽어보면 좋은<br />본식스냅 촬영 팁</h1>
+    <p class="hero-lead">
+      안녕하세요 신랑신부님 :) 본식스냅 잘 촬영하는 팁을 간략하게 준비했어요.<br />
+      결혼식 떨리고 걱정되고 설레고 정신 없으실텐데, 가벼운 맘으로 한번 읽어주세요.<br />
+      본식스냅 사진은 스튜디오 촬영과는 많이 다르답니다. 흘러가는 시간 흐름에 맞춰 자연스럽게 찰나의 순간을 담아내는 중요한 행사 사진이에요.
+    </p>
+    <div class="hero-meta">
+      <span class="hero-chip">총 16가지 핵심 팁</span>
+      <span class="hero-chip">읽는 시간 약 3분</span>
+      <span class="hero-chip">준비물 체크리스트 포함</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- 목차 -->
+  <nav class="toc-card" id="toc" aria-label="촬영 팁 목차">
+    <div class="toc-head">
+      <h2>한눈에 보는 순서</h2>
+      <span>눌러서 바로 이동</span>
+    </div>
+    <div class="toc-grid">
+      <a class="toc-link" href="#s0"><span class="toc-num">00</span>사전 준비 (0순위)</a>
+      <a class="toc-link" href="#s1"><span class="toc-num">01</span>도착 / 촬영</a>
+      <a class="toc-link" href="#s2"><span class="toc-num">02</span>대기실</a>
+      <a class="toc-link" href="#s3"><span class="toc-num">03</span>신랑 입장</a>
+      <a class="toc-link" href="#s4"><span class="toc-num">04</span>신부 입장</a>
+      <a class="toc-link" href="#s5"><span class="toc-num">05</span>맞절</a>
+      <a class="toc-link" href="#s6"><span class="toc-num">06</span>혼인서약서 낭독</a>
+      <a class="toc-link" href="#s7"><span class="toc-num">07</span>주례 및 부모님 덕담</a>
+      <a class="toc-link" href="#s8"><span class="toc-num">08</span>축가</a>
+      <a class="toc-link" href="#s9"><span class="toc-num">09</span>부모님께 인사</a>
+      <a class="toc-link" href="#s10"><span class="toc-num">10</span>퇴장 행진</a>
+      <a class="toc-link" href="#s11"><span class="toc-num">11</span>플라워샤워</a>
+      <a class="toc-link" href="#s12"><span class="toc-num">12</span>원판 촬영 순서</a>
+      <a class="toc-link" href="#s13"><span class="toc-num">13</span>꼭 기억하기</a>
+      <a class="toc-link" href="#s14"><span class="toc-num">14</span>소품컷 준비</a>
+      <a class="toc-link" href="#s15"><span class="toc-num">15</span>준비하면 좋은 것들</a>
+    </div>
+  </nav>
+
+  <!-- PHASE 1 -->
+  <div class="phase-banner"><span>Part 01 · Before Arrival</span></div>
 
   <!-- 0. 사전 준비 -->
-  <div class="section" id="s0">
-    <div class="section-head"><div class="section-num">0</div><h2>사전 준비 (0순위)</h2></div>
+  <section class="section" id="s0">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">00</div><h2>사전 준비 (0순위)</h2></div>
+      <ul class="tip-list">
         <li>컨디션 관리 — 하루 전날은 충분한 휴식</li>
         <li>짜고 자극적인 음식은 피해주세요~</li>
         <li>드레스, 예복 갈아입기 쉬운 앞이 오픈되는 난방류 준비!</li>
@@ -173,31 +616,33 @@
         <li>원하는 헤어, 메이크업 사진으로 가져가서 보여주기</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 1. 도착/촬영 -->
-  <div class="section" id="s1">
-    <div class="section-head"><div class="section-num">1</div><h2>도착 / 촬영</h2></div>
+  <section class="section" id="s1">
     <div class="card">
+      <div class="section-head"><div class="section-num">01</div><h2>도착 / 촬영</h2></div>
       <p class="lead">본식 스냅은 보통 본식시간 기준 90분 전 촬영을 시작해요.</p>
-      <ul>
+      <ul class="tip-list">
         <li>홀 도착하면, 직원 안내 받아 주차와 짐 전달
           <span class="sub">포토테이블 액자는 직원에게 미리 전달</span>
         </li>
         <li>식권 수령 후 미리 지인들에게 부탁하기</li>
       </ul>
-      <div class="note">🔸 홀 앞에서 차량 하차씬을 원하면, 미리 꼭 요청해주세요! 도착 시간·날씨·홀 앞 촬영장소 여부에 따라 촬영 유무가 결정돼요. (차량 하차씬은 요청한 경우에만 촬영)</div>
+      <div class="note">
+        <strong>차량 하차씬 안내</strong> — 홀 앞에서 차량 하차씬을 원하면, 미리 꼭 요청해주세요! 도착 시간·날씨·홀 앞 촬영장소 여부에 따라 촬영 유무가 결정돼요. (차량 하차씬은 요청한 경우에만 촬영)
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 2. 대기실 -->
-  <div class="section" id="s2">
-    <div class="section-head"><div class="section-num">2</div><h2>대기실</h2></div>
+  <section class="section" id="s2">
     <div class="card">
+      <div class="section-head"><div class="section-num">02</div><h2>대기실</h2></div>
 
       <div class="subgroup">
         <div class="subgroup-title">도착 후 준비</div>
-        <ul>
+        <ul class="tip-list">
           <li>대기실 도착하면, 짐 정리, 직원 미팅, 드레스 정리 등
             <span class="sub">10~15분 정도 소요! 일찍 도착해서 보조대기실에서 미리 정리하면 시간 세이브</span>
           </li>
@@ -208,7 +653,7 @@
 
       <div class="subgroup">
         <div class="subgroup-title">촬영 진행 순서</div>
-        <ul>
+        <ul class="tip-list">
           <li>신랑신부 연출 사진 찍고, 신랑은 하객맞이 장소로 이동</li>
           <li>신부와 양가 어머님 촬영 후, 친구 지인분들 촬영 시작
             <span class="sub">대기실 가족사진을 원한다면 미리 업체에게 전달 / 보통 어머님들만 찍고 아버님은 원판 때 촬영</span>
@@ -224,7 +669,7 @@
 
       <div class="subgroup">
         <div class="subgroup-title">컨디션 &amp; 편의 관리</div>
-        <ul>
+        <ul class="tip-list">
           <li>휴대폰 또는 손거울 챙겨서, 사진 찍을 땐 허리 뒤로 숨기기
             <span class="sub">중간중간 중요한 연락이나 메이크업 체크</span>
           </li>
@@ -241,15 +686,17 @@
           <li>중간중간 허리 굽혀서 쉬는 타이밍 갖기 (촬영 없을 때)</li>
         </ul>
       </div>
-
     </div>
-  </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <div class="phase-banner"><span>Part 02 · The Ceremony</span></div>
 
   <!-- 3. 신랑 입장 -->
-  <div class="section" id="s3">
-    <div class="section-head"><div class="section-num">3</div><h2>신랑 입장 (본식 시작)</h2></div>
+  <section class="section" id="s3">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">03</div><h2>신랑 입장 (본식 시작)</h2></div>
+      <ul class="tip-list">
         <li>옷 매무새, 메이크업 헤어 확인
           <span class="sub">하객맞이 때 포옹·악수로 흐트러지는 경우 체크</span>
         </li>
@@ -260,13 +707,13 @@
         <li>걷는 모습을 상상하며 집에서 연습해보기</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 4. 신부 입장 -->
-  <div class="section" id="s4">
-    <div class="section-head"><div class="section-num">4</div><h2>신부 입장</h2></div>
+  <section class="section" id="s4">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">04</div><h2>신부 입장</h2></div>
+      <ul class="tip-list">
         <li>버진로드에서 '출발' 멘트 나오고 3초 쉬고 출발
           <span class="sub">뒤에 헬퍼님이 드레스 정리 등을 천천히 진행</span>
         </li>
@@ -280,64 +727,66 @@
         </li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 5. 맞절 -->
-  <div class="section" id="s5">
-    <div class="section-head"><div class="section-num">5</div><h2>맞절</h2></div>
+  <section class="section" id="s5">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">05</div><h2>맞절</h2></div>
+      <ul class="tip-list">
         <li>서로 마주볼 때 따뜻한 미소 짓기 — 바라보는 하객도 절로 미소</li>
         <li>인사할 때 시선을 바닥 쪽으로 향하게 — 훨씬 자연스러워요</li>
         <li>3초 정도 유지하고 일어나면, 좀 더 정성스럽게 보여요</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 6. 혼인서약서 낭독 -->
-  <div class="section" id="s6">
-    <div class="section-head"><div class="section-num">6</div><h2>혼인서약서 낭독</h2></div>
+  <section class="section" id="s6">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">06</div><h2>혼인서약서 낭독</h2></div>
+      <ul class="tip-list">
         <li>너무 높게 들면 얼굴이 가려질 수 있어요</li>
         <li>서약서 잡은 손은 신부의 배꼽 높이가 적당해요</li>
         <li>낭독 중 상대방을 사랑스럽게 바라볼 수 있다면 베스트!</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 7. 주례 및 부모님 덕담 -->
-  <div class="section" id="s7">
-    <div class="section-head"><div class="section-num">7</div><h2>주례 및 부모님 덕담</h2></div>
+  <section class="section" id="s7">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">07</div><h2>주례 및 부모님 덕담</h2></div>
+      <ul class="tip-list">
         <li>눈을 보면 눈물 흘릴까 고개를 너무 아래로 보기보다, 짧은 순간만이라도 경청하는 모습을</li>
         <li>신부는 신랑의 손을 잡거나 팔짱을 끼면 다정해 보여요</li>
         <li>신부는 자세를 신경 써주세요 — 긴장하면 어깨가 말릴 수 있어요</li>
         <li>부케는 배꼽 위치, 쇄골과 어깨의 긴장을 체크해주세요</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 8. 축가 -->
-  <div class="section" id="s8">
-    <div class="section-head"><div class="section-num">8</div><h2>축가</h2></div>
+  <section class="section" id="s8">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">08</div><h2>축가</h2></div>
+      <ul class="tip-list">
         <li>생각보다 여유 있는 시간이라, 생각·감정을 서로 대화 나눠도 좋아요!</li>
         <li>축가 즐기기 :)</li>
         <li>중간중간 서로 얼굴을 마주보면 예쁜 장면을 담을 수 있어요!</li>
         <li>신랑이 신부를 자주 체크하며 컨디션과 감정을 살펴주기~</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 9. 부모님께 인사 -->
-  <div class="section" id="s9">
-    <div class="section-head"><div class="section-num">9</div><h2>부모님께 인사</h2></div>
+  <section class="section" id="s9">
     <div class="card">
-      <p class="lead">앉아 계신 부모님께 인사드릴 때 슬퍼지거나 눈물이 날까봐 마주치지 못하시는 분들도 있지만, 퇴장 전 마지막이기 때문에 조금 슬퍼져도 괜찮아요. 감정을 억제하다 보면 표정이 더 안 좋아질 수 있으니 자연스럽게 받아들이는 게 좋아요. 퇴장행진 전 헬퍼님이 오셔서 메이크업 등을 전체적으로 체크해주시기 때문에, 약간의 눈물은 괜찮아요. 그날의 다양한 감정과 이야기를 자연스럽게 담는 것이 본식스냅의 진정한 의미라고 생각해요 :)</p>
-      <ul>
+      <div class="section-head"><div class="section-num">09</div><h2>부모님께 인사</h2></div>
+      <p class="lead">
+        앉아 계신 부모님께 인사드릴 때 슬퍼지거나 눈물이 날까봐 마주치지 못하시는 분들도 있지만, 퇴장 전 마지막이기 때문에 조금 슬퍼져도 괜찮아요. 감정을 억제하다 보면 표정이 더 안 좋아질 수 있으니 자연스럽게 받아들이는 게 좋아요. 퇴장행진 전 헬퍼님이 오셔서 메이크업 등을 전체적으로 체크해주시기 때문에, 약간의 눈물은 괜찮아요. 그날의 다양한 감정과 이야기를 자연스럽게 담는 것이 본식스냅의 진정한 의미라고 생각해요 :)
+      </p>
+      <ul class="tip-list">
         <li>허리 숙여 인사할 때 90도로 천천히</li>
         <li>앞에 있는 부모님 먼저 동시에 안아드리기 (네 분 모두)</li>
         <li>5초 정도 길게 토닥토닥 포옹하기</li>
@@ -345,14 +794,14 @@
         <li>양가 부모님께 이런 내용들 미리 공유하기</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- 10. 퇴장 행진 -->
-  <div class="section" id="s10">
-    <div class="section-head"><div class="section-num">10</div><h2>퇴장 행진</h2></div>
+  <section class="section" id="s10">
     <div class="card">
+      <div class="section-head"><div class="section-num">10</div><h2>퇴장 행진</h2></div>
       <p class="lead">긴장이 좀 풀리고 자연스럽고 벅차오르는 느낌이에요! 마지막을 즐겨볼까요.</p>
-      <ul>
+      <ul class="tip-list">
         <li>신랑은 신부를 에스코트하며 천천히 걷기</li>
         <li>팔짱 낀 신랑의 팔은 명치 위치에 유지하기</li>
         <li>중간중간 서로 마주보면 예쁜 장면 연출 가능</li>
@@ -360,34 +809,39 @@
         <li>하객들에게 손·눈인사해도 되고 자유롭게!</li>
         <li>입가의 미소는 너무 사랑스러운 사진이 돼요</li>
       </ul>
-      <div class="photo-block">
-        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/b61da138b3d2c.jpg" alt="신부님 드레스 예시">
-        <div class="caption"><span class="icon">🔵</span>신부님 드레스 너무 높게 들지 않기</div>
-      </div>
-      <div class="photo-block">
-        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/3979f419ff601.jpg" alt="신랑님 손 위치 예시">
-        <div class="caption"><span class="icon">🔵</span>신랑님 주먹쥐기, 명치 위치, 너무 올리거나 내리지 않기</div>
+      <div class="photo-grid">
+        <figure class="photo-block">
+          <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/b61da138b3d2c.jpg" alt="신부님 드레스 예시" loading="lazy" />
+          <figcaption class="caption">신부님 드레스 너무 높게 들지 않기</figcaption>
+        </figure>
+        <figure class="photo-block">
+          <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/3979f419ff601.jpg" alt="신랑님 손 위치 예시" loading="lazy" />
+          <figcaption class="caption">신랑님 주먹쥐기, 명치 위치, 너무 올리거나 내리지 않기</figcaption>
+        </figure>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- 11. 플라워샤워 -->
-  <div class="section" id="s11">
-    <div class="section-head"><div class="section-num">11</div><h2>플라워샤워</h2></div>
+  <section class="section" id="s11">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">11</div><h2>플라워샤워</h2></div>
+      <ul class="tip-list">
         <li>컨셉이 아니라 진짜 입맞춤으로</li>
         <li>신부의 정수리 방향을 살짝 카메라 쪽으로 기울여서</li>
         <li>신부의 카메라 쪽 어깨는 힘을 빼기 (목 라인이 길어 보여요)</li>
       </ul>
     </div>
-  </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <div class="phase-banner"><span>Part 03 · Group Photo &amp; Checklist</span></div>
 
   <!-- 12. 원판 촬영 순서 -->
-  <div class="section" id="s12">
-    <div class="section-head"><div class="section-num">12</div><h2>원판 촬영 순서 (단체 사진)</h2></div>
+  <section class="section" id="s12">
     <div class="card">
-      <ul>
+      <div class="section-head"><div class="section-num">12</div><h2>원판 촬영 순서 (단체 사진)</h2></div>
+      <ul class="tip-list">
         <li>식이 다 끝나고 다같이 촬영하는 기념 단체사진이에요</li>
         <li>순서를 바꾸고 싶다면 미리 업체에게 전달해주세요</li>
       </ul>
@@ -401,16 +855,16 @@
         <li>신랑신부 + 직장동료 및 지인</li>
       </ol>
     </div>
-  </div>
+  </section>
 
   <!-- 13. 꼭 기억하기 -->
-  <div class="section" id="s13">
-    <div class="section-head"><div class="section-num">13</div><h2>💡 꼭 기억하기!</h2></div>
+  <section class="section" id="s13">
     <div class="card">
+      <div class="section-head"><div class="section-num">13</div><h2>꼭 기억하기</h2></div>
 
       <div class="subgroup">
         <div class="subgroup-title">마음가짐</div>
-        <ul>
+        <ul class="tip-list">
           <li>평생 한 번인 결혼식! 긴장은 조금 내려놓고 소중한 시간을 즐기기</li>
           <li>데이트처럼 서로 놀면서 대화하다 보면 긴장이 조금 풀려요!</li>
           <li>계속 촬영이 있기 때문에, 이동하거나 함께 있는 시간을 많이 갖기</li>
@@ -421,7 +875,7 @@
 
       <div class="subgroup">
         <div class="subgroup-title">감정 &amp; 드레스 관리</div>
-        <ul>
+        <ul class="tip-list">
           <li>눈물이 날 것 같을 때 고개를 살짝 아래로
             <span class="sub">헬퍼님 또는 직원, 작가가 휴지를 전달해드려요</span>
           </li>
@@ -429,46 +883,76 @@
           <li>드레스 허리 기준으로 상체를 살짝 뒤로, 어깨와 쇄골 힘 빼기</li>
         </ul>
       </div>
-
     </div>
-  </div>
+  </section>
 
   <!-- 14. 소품컷 준비 -->
-  <div class="section" id="s14">
-    <div class="section-head"><div class="section-num">14</div><h2>💐💍 소품컷 준비</h2></div>
+  <section class="section" id="s14">
     <div class="card">
+      <div class="section-head"><div class="section-num">14</div><h2>소품컷 준비</h2></div>
       <p class="lead">반지, 반지케이스, 청첩장을 작은 쇼핑백에 담아 오시면 부케와 함께 소품컷을 담아드리고 있어요~</p>
-      <div class="photo-block" style="max-width:260px;margin-left:auto;margin-right:auto;">
-        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/68cfcc9b33f0d.jpg" alt="소품 담을 쇼핑백 예시">
-      </div>
+      <figure class="photo-block photo-single">
+        <img src="https://cdn.imweb.me/upload/S202402107c5ac8394317c/68cfcc9b33f0d.jpg" alt="소품 담을 쇼핑백 예시" loading="lazy" />
+      </figure>
     </div>
-  </div>
+  </section>
 
   <!-- 15. 준비하면 좋은 것들 -->
-  <div class="section" id="s15">
-    <div class="section-head"><div class="section-num">15</div><h2>준비하면 좋은 것들</h2></div>
+  <section class="section" id="s15">
     <div class="card">
-      <div class="checklist-grid">
-        <div>캔디, 초콜릿 — 당 떨어질 때</div>
-        <div>슬리퍼 — 발 아플 때 편한 신발</div>
-        <div>작은 손거울 — 중간중간 얼굴 체크</div>
-        <div>빨대 — 물 마실 때 필요</div>
-        <div>면봉 — 화장 수정</div>
-        <div>인공눈물 — 눈에 뭐 들어갔을 때</div>
-        <div>큐티클오일, 핸드크림, 기름종이</div>
-        <div>갈아입을 편한 옷, 편한 신발</div>
-        <div>청심환, 소화제 (미리 복용 경험 있는 것으로)</div>
+      <div class="section-head"><div class="section-num">15</div><h2>준비하면 좋은 것들</h2></div>
+      <p class="check-hint">항목을 눌러 직접 체크해 두실 수 있어요 (자동 저장)</p>
+      <div class="checklist-grid" id="checklist">
+        <div class="check-item" data-key="c1"><span class="check-box">✓</span><span>캔디, 초콜릿 — 당 떨어질 때</span></div>
+        <div class="check-item" data-key="c2"><span class="check-box">✓</span><span>슬리퍼 — 발 아플 때 편한 신발</span></div>
+        <div class="check-item" data-key="c3"><span class="check-box">✓</span><span>작은 손거울 — 중간중간 얼굴 체크</span></div>
+        <div class="check-item" data-key="c4"><span class="check-box">✓</span><span>빨대 — 물 마실 때 필요</span></div>
+        <div class="check-item" data-key="c5"><span class="check-box">✓</span><span>면봉 — 화장 수정</span></div>
+        <div class="check-item" data-key="c6"><span class="check-box">✓</span><span>인공눈물 — 눈에 뭐 들어갔을 때</span></div>
+        <div class="check-item" data-key="c7"><span class="check-box">✓</span><span>큐티클오일, 핸드크림, 기름종이</span></div>
+        <div class="check-item" data-key="c8"><span class="check-box">✓</span><span>갈아입을 편한 옷, 편한 신발</span></div>
+        <div class="check-item" data-key="c9"><span class="check-box">✓</span><span>청심환, 소화제 (미리 복용 경험 있는 것으로)</span></div>
       </div>
-      <div class="note">본식 끝나고 발이 아프면 헬퍼님께 말씀드려서 바로 교체 가능해요. 대기실에 앉아있을 때 발이 안 나오는 편한 신발도 괜찮아요. 청심환·소화제는 간혹 몸에 안 받는 분들도 있으니, 미리 드셔본 경험이 있는 약으로 준비해주세요!</div>
+      <div class="note">
+        본식 끝나고 발이 아프면 헬퍼님께 말씀드려서 바로 교체 가능해요. 대기실에 앉아있을 때 발이 안 나오는 편한 신발도 괜찮아요. 청심환·소화제는 간혹 몸에 안 받는 분들도 있으니, 미리 드셔본 경험이 있는 약으로 준비해주세요!
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="footer">
-    <img src="data:image/png;base64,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" alt="Dear Memory 로고" style="height:36px;width:auto;margin:0 auto;display:block;">
+  <footer class="footer">
+    <img src="data:image/png;base64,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" alt="Dear Memory Photography" />
     <p>소중한 하루를 가장 가까이에서 담겠습니다</p>
-  </div>
+  </footer>
+</main>
 
-</div>
+<button type="button" class="to-top" id="to-top" aria-label="맨 위로 이동">↑</button>
 
+<script>
+  // 읽기 진행률 & 맨 위로 버튼
+  const bar = document.getElementById('progress-bar');
+  const toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+    bar.style.width = pct + '%';
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // 준비물 체크리스트 (로컬 저장)
+  const STORAGE_KEY = 'dm-wedding-tips-checklist-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+  document.querySelectorAll('#checklist .check-item').forEach((el) => {
+    const k = el.dataset.key;
+    if (saved[k]) el.classList.add('checked');
+    el.addEventListener('click', () => {
+      const next = !el.classList.contains('checked');
+      el.classList.toggle('checked', next);
+      saved[k] = next;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+    });
+  });
+</script>
 </body>
 </html>
